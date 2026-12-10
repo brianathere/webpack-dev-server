@@ -2,9 +2,11 @@
 
 # Optional HTTP/3 companion
 
-This standalone example adds HTTP/3 asset requests to webpack-dev-server using
-[`@currentspace/http3`](https://github.com/currentspace/http3). The normal server
-continues to handle HTTP/2, HTTP/1.1, middleware and WebSocket hot updates.
+This standalone example starts a QUIC listener with
+[`@currentspace/http3`](https://github.com/currentspace/http3). The browser
+connects to it over UDP to fetch assets using HTTP/3. The listener forwards
+requests over HTTPS to webpack-dev-server, which handles middleware, WebSocket
+hot updates and direct HTTP/2 or HTTP/1.1 requests.
 The example installs its dependencies separately; it does not add HTTP/3 to
 webpack-dev-server's defaults or change the package's Node requirement.
 
@@ -102,12 +104,12 @@ evidence of a general HTTP/3 performance improvement.
 
 ## Scope
 
-- The example is pinned to webpack-dev-server 6.1.0 and http3 0.9.3.
-- Node 24+ is required by the optional HTTP/3 library. Its root package is about
-  46.8 MB compressed and 151.9 MB unpacked because it bundles native binaries.
-- Native prebuilds cover macOS ARM64 and glibc Linux ARM64/x64. Set
-  `HTTP3_RUNTIME=wasm` to exercise the Node WASM server. This example has been
-  tested on macOS ARM64; Windows and other platforms are not qualified here.
+- The example pins webpack-dev-server 6.1.0 and `@currentspace/http3` 1.0.1.
+- The HTTP/3 library requires Node 24+. Its root package includes the WASM
+  transport. npm installs the matching native binary as an optional dependency
+  on macOS or Linux (ARM64 or x64, including glibc and musl on Linux).
+- Set `HTTP3_RUNTIME=wasm` to exercise the WASM server explicitly. The
+  protocol and browser tests for this example ran on macOS ARM64.
 - HTTP/3 WebSockets, WebTransport, CONNECT tunnels, trailers, dynamic SNI
   certificates and LAN/public deployment are outside this example's scope.
 - Chromium's isolated test configuration is not a promise that ordinary

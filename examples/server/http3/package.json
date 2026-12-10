@@ -11,7 +11,7 @@
     "test:browser": "node --test test/browser.test.js"
   },
   "dependencies": {
-    "@currentspace/http3": "0.9.3",
+    "@currentspace/http3": "1.0.1",
     "connect": "3.7.0",
     "webpack": "5.112.2",
     "webpack-dev-server": "6.1.0"
